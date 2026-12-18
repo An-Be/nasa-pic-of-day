@@ -89,3 +89,27 @@
   letter-spacing: -0.045em;
   line-height: 0.92;
 }
+
+/*
+ * Show the page and the day's picture together. While the picture
+ * (ApodImage) isn't ready, the column under the header stays hidden. If it
+ * takes more than 3s, the CSS animation shows the page anyway, so a slow
+ * picture or a page without JavaScript is never stuck blank.
+ */
+.apod-reveal {
+  transition: opacity 200ms ease-out;
+}
+.apod-reveal:has([data-apod-image]:not([data-ready])) {
+  opacity: 0;
+  animation: apod-reveal 200ms ease-out 3s forwards;
+}
+@keyframes apod-reveal {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apod-reveal {
+    transition: none;
+  }
+}

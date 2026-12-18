@@ -1,5 +1,6 @@
 import type { ApodMedia } from "@/lib/apod";
 import { buttonVariants } from "@/components/ui/button";
+import { ApodImage } from "./apod-image";
 
 /**
  * Renders the day's picture or video. Only media that src/lib/apod.ts toMedia()
@@ -9,8 +10,7 @@ export function ApodMediaView({ media, title }: { media: ApodMedia; title: strin
   if (media.kind === "image") {
     return (
       <a href={media.full} target="_blank" rel="noopener noreferrer" className="block border border-ink">
-        {/* eslint-disable-next-line @next/next/no-img-element -- remote NASA image; next/image would proxy every day's photo through our optimizer for no gain */}
-        <img src={media.src} alt={media.alt} className="block h-auto w-full" />
+        <ApodImage src={media.src} alt={media.alt} />
       </a>
     );
   }
