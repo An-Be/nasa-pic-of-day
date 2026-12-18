@@ -1,3 +1,5 @@
+import { preload } from "react-dom";
+import { ApodLoader } from "@/components/apod/apod-loader";
 import { ApodMediaView } from "@/components/apod/apod-media";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -26,8 +28,12 @@ export default async function Home() {
   }
 
   const { apod } = result;
+  // Start downloading the picture with the page itself, not after it's parsed.
+  if (apod.media.kind === "image") preload(apod.media.src, { as: "image", fetchPriority: "high" });
+
   return (
     <>
+      {apod.media.kind === "image" ? <ApodLoader /> : null}
       <SiteHeader right={<time dateTime={apod.date}>{formatApodDate(apod.date)}</time>} />
       <Shell width="wide">
         <main className="flex flex-1 flex-col gap-10 py-10">
