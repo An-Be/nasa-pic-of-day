@@ -1,4 +1,5 @@
 import { preload } from "react-dom";
+import { ApodLoader } from "@/components/apod/apod-loader";
 import { ApodMediaView } from "@/components/apod/apod-media";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -32,8 +33,9 @@ export default async function Home() {
 
   return (
     <>
+      {apod.media.kind === "image" ? <ApodLoader /> : null}
       <SiteHeader right={<time dateTime={apod.date}>{formatApodDate(apod.date)}</time>} />
-      <Shell width="wide" className="apod-reveal">
+      <Shell width="wide">
         <main className="flex flex-1 flex-col gap-10 py-10">
           <section className="flex flex-col gap-4">
             <p className="label text-mute">Astronomy Picture of the Day</p>

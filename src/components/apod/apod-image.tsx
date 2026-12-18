@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * The day's picture. It's marked `data-ready` once it has loaded and decoded
- * (or failed), which lets `.apod-reveal` in globals.css show the page and the
- * picture together instead of the picture popping in after the text.
+ * (or failed), which lets `.apod-loader` in globals.css lift the loader so the
+ * page and the picture appear together instead of the picture popping in late.
  * The attribute is set on the element directly; React never renders it, so
  * there's no state to keep in sync.
  */

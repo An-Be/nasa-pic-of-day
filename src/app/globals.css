@@ -91,25 +91,63 @@
 }
 
 /*
- * Show the page and the day's picture together. While the picture
- * (ApodImage) isn't ready, the column under the header stays hidden. If it
- * takes more than 3s, the CSS animation shows the page anyway, so a slow
- * picture or a page without JavaScript is never stuck blank.
+ * Loader (ApodLoader): covers the whole page, header included, until the
+ * day's picture (ApodImage) has loaded and decoded, then fades out. If that
+ * takes more than 8s, the animation hides it anyway, so a slow picture or a
+ * page without JavaScript is never stuck behind it. Pages without a picture
+ * (videos, the error page) never show it.
  */
-.apod-reveal {
-  transition: opacity 200ms ease-out;
-}
-.apod-reveal:has([data-apod-image]:not([data-ready])) {
+.apod-loader {
   opacity: 0;
-  animation: apod-reveal 200ms ease-out 3s forwards;
+  visibility: hidden;
+  transition:
+    opacity 300ms ease-out,
+    visibility 0s linear 300ms;
 }
-@keyframes apod-reveal {
+:root:has([data-apod-image]:not([data-ready])) .apod-loader {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+  animation: apod-loader-out 300ms ease-out 8s forwards;
+}
+@keyframes apod-loader-out {
   to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.apod-loader-planet {
+  animation: apod-planet-rise 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.apod-loader-star {
+  animation: apod-star-twinkle 1.2s ease-in-out infinite;
+}
+@keyframes apod-planet-rise {
+  0%,
+  100% {
+    transform: translateY(18px);
+  }
+  45%,
+  80% {
+    transform: translateY(0);
+  }
+}
+@keyframes apod-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
     opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .apod-reveal {
+  .apod-loader,
+  :root:has([data-apod-image]:not([data-ready])) .apod-loader {
     transition: none;
+  }
+  .apod-loader-planet,
+  .apod-loader-star {
+    animation: none;
   }
 }
